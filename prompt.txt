@@ -1,0 +1,130 @@
+Objetivo:
+Reubicar el reloj digital en el header para que sea visible en todo momento. Además, los videos deben ser presentados como un slider que ocupe toda la pantalla, mejorando la visualización para que se vea más profesional.
+
+1. Reloj en el Header:
+
+- Reubica el reloj PHP para que se encuentre en la parte superior de la página (en el header).
+- Asegúrate de que el reloj esté ubicado de forma que sea fácilmente visible por todos los usuarios.
+- El reloj debe ser elegante, con un estilo minimalista, y debe estar alineado correctamente dentro del header sin interferir con otros elementos (como el menú de navegación).
+- El reloj debe estar siempre visible, y debe actualizarse en tiempo real sin necesidad de recargar la página.
+- Utiliza una tipografía que combine con el estilo general de la página (elegante y moderna) y que esté alineada con la paleta de colores (puedes usar dorado o plateado para darle un toque de lujo).
+
+```php
+<?php
+date_default_timezone_set('America/Bogota');
+$hora = date('h:i:s A');
+echo "<div class='reloj-header'>Hora actual: $hora</div>";
+?>
+
+Slider de Videos a Pantalla Completa:
+
+Modifica la sección de videos para que los videos se vean como un slider de pantalla completa, ocupando todo el espacio de la pantalla sin márgenes o interrupciones.
+
+Utiliza un slider avanzado con control de navegación (flechas de avance y retroceso) para permitir que los usuarios naveguen entre los videos.
+
+Los videos deben mostrarse uno a la vez, pero el slider debe ocupar toda la pantalla (es decir, no debe haber otros elementos visibles mientras el slider esté activo).
+
+La transición entre videos debe ser suave, profesional y con un diseño que destaque la calidad del contenido (por ejemplo, con efectos de desvanecimiento o deslizamiento lateral).
+
+Asegúrate de que el slider sea completamente responsivo y se ajuste a todos los dispositivos (escritorio, tablet, móvil).
+
+Estilo para el Header y Slider de Videos:
+
+Para el reloj:
+
+El reloj debe estar alineado en el header, junto al menú de navegación (preferentemente a la derecha o al centro).
+
+Asegúrate de que el reloj tenga suficiente espacio para ser visible sin que se vea recargado o fuera de lugar.
+
+Para el slider de videos:
+
+El slider debe ocupar el 100% de la pantalla de ancho y alto.
+
+Agrega flechas para que los usuarios puedan navegar entre los videos de manera fluida.
+
+Los videos deben tener bordes redondeados o algún estilo que les dé un toque elegante.
+
+Asegúrate de que los controles del slider sean discretos pero funcionales, para mantener el diseño limpio y profesional.
+
+Ejemplo de código para el slider de pantalla completa:
+
+<div class="video-slider">
+  <div class="slider-item">
+    <video src="video1.mp4" autoplay loop muted></video>
+  </div>
+  <div class="slider-item">
+    <video src="video2.mp4" autoplay loop muted></video>
+  </div>
+  <div class="slider-item">
+    <video src="video3.mp4" autoplay loop muted></video>
+  </div>
+  <!-- Agrega más videos aquí -->
+</div>
+
+Ejemplo de CSS para el slider y el reloj en el header:
+
+/* Reloj en el header */
+.reloj-header {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 18px;
+  color: gold; /* O el color que se elija */
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+  z-index: 10;
+}
+
+/* Slider de videos a pantalla completa */
+.video-slider {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh; /* Asegura que el slider ocupe toda la pantalla */
+  position: relative;
+}
+
+.slider-item {
+  min-width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Asegura que el video ocupe toda el área */
+}
+
+/* Flechas de navegación (si se agregan) */
+.video-slider .prev,
+.video-slider .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.video-slider .prev {
+  left: 20px;
+}
+
+.video-slider .next {
+  right: 20px;
+}
+
+Responsividad y Mejoras Visuales:
+
+Asegúrate de que el reloj y el slider de videos se vean bien en todos los tamaños de pantalla.
+
+Los controles del slider deben ser adaptables para dispositivos móviles (como gestos táctiles para navegar entre los videos).
+
+Si decides agregar más características visuales o interactivas (como efectos de transición de los videos), asegúrate de que todo siga la misma línea de diseño elegante y profesional.
+
+
+Este **Metaprompt Orquestador** te permitirá realizar los cambios solicitados para mejorar la ubicación del reloj en el header y el diseño del slider de videos, haciendo que tu página web sea más profesional y elegante. ¡Listo para copiar y pegar!

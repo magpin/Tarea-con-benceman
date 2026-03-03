@@ -1,0 +1,819 @@
+/* Variables globales de color y estilo visual base */
+:root {
+  --bg-main: #0f0f10;
+  --bg-alt: #17181b;
+  --text-main: #f2f2f2;
+  --text-soft: #c9c9c9;
+  --accent: #d4af37;
+  --accent-soft: #b9b9b9;
+}
+
+/* Reset básico para controlar dimensiones de forma predecible */
+* {
+  box-sizing: border-box;
+}
+
+/* Configuración general de documento */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Scroll suave global y compensación por header sticky */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Tipografía y ritmo vertical general */
+body {
+  line-height: 1.6;
+}
+
+/* Header fijo en la parte superior */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(to bottom, rgba(20, 20, 22, 0.62), rgba(12, 12, 14, 0.5));
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Barra superior: marca + reloj */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+/* Marca principal */
+.brand {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* Contenedor del reloj en header */
+.clock-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+}
+
+/* Etiqueta del reloj */
+.clock-label {
+  color: var(--accent-soft);
+  font-size: 0.85rem;
+}
+
+/* Grupo de botones de formato (12H/24H) */
+.clock-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Botones del formato del reloj */
+.format-btn {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: transparent;
+  color: var(--text-soft);
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Estado hover/activo para feedback visual */
+.format-btn:hover,
+.format-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Hora mostrada en el reloj */
+.reloj {
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 102px;
+  text-align: right;
+  letter-spacing: 0.6px;
+}
+
+/* Navegación principal */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0 2rem 1rem;
+  background: rgba(8, 8, 10, 0.26);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Footer con efecto vidrio oscuro tipo Apple */
+.site-footer {
+  margin-top: 0;
+  padding: 1rem 2rem;
+  text-align: center;
+  background: linear-gradient(to top, rgba(20, 20, 22, 0.62), rgba(12, 12, 14, 0.5));
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+/* Estilo de links del menú */
+.navbar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 400;
+  padding: 0.3rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Estado hover del menú */
+.navbar a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Hero principal centrado */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Fondo del hero para el efecto parallax */
+.parallax-bg {
+  position: absolute;
+  inset: -50px 0 0 0;
+  background: linear-gradient(120deg, #0f0f10, #1e1e22, #111);
+  transform: translateY(0);
+  will-change: transform;
+}
+
+/* Contenido textual del hero */
+.hero-content {
+  position: relative;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 850px;
+  width: min(100%, 850px);
+  z-index: 3;
+}
+
+/* Título principal responsive */
+.hero-content h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* Texto secundario del hero */
+.hero-content p {
+  margin: 0;
+  color: var(--text-main);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* Contenedor del slider de videos dentro del hero */
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  background: #050506;
+}
+
+.hero-video-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35));
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Espaciado estándar de cada sección */
+.section {
+  padding: 3.5rem 2rem;
+}
+
+/* Estilo de títulos de sección */
+.section h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+/* Fondos de secciones internas */
+.models-section,
+.videos-section,
+.contact-section {
+  background: var(--bg-alt);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Carrusel de modelos */
+.carousel {
+  position: relative;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+/* Área donde viven los slides de modelos */
+.carousel-track {
+  position: relative;
+  height: 260px;
+}
+
+/* Slide individual del carrusel de modelos */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slide visible actualmente */
+.slide.active {
+  opacity: 1;
+}
+
+/* Placeholder visual para imágenes de modelos */
+.slide-placeholder {
+  width: 90%;
+  height: 78%;
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+/* Botones de navegación del carrusel de modelos */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--accent);
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover de botones del carrusel de modelos */
+.carousel-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* Posición de botón anterior */
+.carousel-btn.prev {
+  left: 12px;
+}
+
+/* Posición de botón siguiente */
+.carousel-btn.next {
+  right: 12px;
+}
+
+/* Grilla de tarjetas de modelos */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+/* Tarjeta individual de modelo */
+.model-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.9rem;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+/* Interacción hover de tarjeta */
+.model-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+/* Espacio reservado para imagen */
+.image-slot {
+  height: 160px;
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  margin-bottom: 0.75rem;
+  transition: transform 0.35s ease;
+}
+
+/* Animación del espacio de imagen al hover */
+.model-card:hover .image-slot {
+  transform: scale(1.03);
+}
+
+/* Título de tarjeta */
+.model-card h3 {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Sección de videos ocupando toda la altura de viewport */
+.videos-section {
+  padding: 0;
+  height: 100vh;
+}
+
+/* Contenedor principal del slider de videos */
+.video-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050506;
+  z-index: 1;
+}
+
+/* Pista lógica del slider de videos */
+.video-slider-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Slide individual del video */
+.video-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.85s ease-in-out, transform 0.85s ease-in-out;
+  pointer-events: none;
+}
+
+/* Slide de video visible */
+.video-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Video renderizado fullscreen */
+.video-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Flechas de navegación del slider de videos */
+.video-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Hover de flechas de videos */
+.video-nav:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+/* Posición flecha izquierda */
+.video-nav.prev {
+  left: 20px;
+}
+
+/* Posición flecha derecha */
+.video-nav.next {
+  right: 20px;
+}
+
+/* Ajustes responsive para tablets */
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .models-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+
+}
+
+/* Ajustes responsive para móviles */
+@media (max-width: 620px) {
+  .section,
+  .top-bar,
+  .navbar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .clock-widget {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .models-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-nav {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  .video-nav.prev {
+    left: 12px;
+  }
+
+  .video-nav.next {
+    right: 12px;
+  }
+
+  .video-media {
+    border-radius: 0;
+  }
+
+  .carousel-track {
+    height: 220px;
+  }
+}
+
+/* ===== Models Premium UI (cards + modal) ===== */
+.models-grid .model-card {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.7rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 46%),
+    linear-gradient(165deg, rgba(16, 18, 26, 0.9), rgba(10, 12, 18, 0.84));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.36s ease, box-shadow 0.36s ease, border-color 0.36s ease;
+}
+
+.models-grid .model-card::before {
+  content: '';
+  position: absolute;
+  top: -140%;
+  left: -35%;
+  width: 46%;
+  height: 280%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  transform: rotate(20deg);
+  opacity: 0;
+  transition: opacity 0.36s ease, left 0.62s ease;
+  pointer-events: none;
+}
+
+.models-grid .model-card:hover {
+  transform: translateY(-9px) scale(1.01);
+  border-color: rgba(212, 175, 55, 0.62);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(212, 175, 55, 0.17);
+}
+
+.models-grid .model-card:hover::before,
+.models-grid .model-card:focus-visible::before {
+  left: 120%;
+  opacity: 1;
+}
+
+.models-grid .model-card:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.9);
+  outline-offset: 4px;
+}
+
+.models-grid .image-slot {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 0;
+  height: 210px;
+}
+
+.models-grid .image-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: saturate(1.03) contrast(1.04);
+}
+
+.models-grid .model-card:hover .image-slot img {
+  transform: scale(1.1);
+  filter: saturate(1.14) contrast(1.08);
+}
+
+.models-grid .model-card h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+  color: #f7f7f8;
+}
+
+.models-grid .model-card h3::after {
+  content: 'Explore';
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  padding: 0.14rem 0.5rem;
+}
+
+.model-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  z-index: 1200;
+}
+
+.model-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.model-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.model-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  min-height: 100vh;
+  padding: 0;
+  border-radius: 0;
+  background: rgba(6, 8, 12, 0.98);
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  transform: none;
+  transition: none;
+}
+
+.model-modal__dialog::before {
+  content: none;
+}
+
+.model-modal__media-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 8%, rgba(0, 0, 0, 0.46) 38%, rgba(0, 0, 0, 0.18) 66%, rgba(0, 0, 0, 0.28) 100%);
+  pointer-events: none;
+}
+
+.model-modal__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 1.2rem 1.15rem 1.15rem;
+  max-width: min(620px, 100%);
+  background: transparent;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition-delay: 0.16s;
+}
+
+.model-modal.is-open .model-modal__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.model-modal__subtitle {
+  margin: 0 0 0.35rem;
+  color: var(--accent-soft);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 0.8rem;
+}
+
+.model-modal__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  line-height: 1.1;
+}
+
+.model-modal__description {
+  margin: 0.8rem 0 1rem;
+  color: var(--text-soft);
+  max-width: 52ch;
+}
+
+.model-modal__actions {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.model-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.model-modal__btn:hover {
+  transform: translateY(-2px);
+}
+
+.model-modal__btn--primary {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #fff;
+}
+
+.model-modal__btn--ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--text-main);
+}
+
+.model-modal__media-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0;
+  min-height: 100%;
+  border: none;
+}
+
+.model-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.015);
+  transition: transform 0.8s ease;
+}
+
+.model-modal.is-open .model-modal__image {
+  transform: scale(1);
+}
+
+.model-modal__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(8, 10, 17, 0.62);
+  color: #f4f4f4;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  padding: 0.22rem 0.58rem;
+  letter-spacing: 0.4px;
+}
+
+.model-modal__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(7, 9, 16, 0.66);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.model-modal__close:hover,
+.model-modal__close:focus-visible {
+  border-color: var(--accent);
+  transform: scale(1.05);
+  outline: none;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 920px) {
+  .model-modal__dialog {
+    width: 100vw;
+    height: 100vh;
+    max-height: none;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding-top: 3.2rem;
+  }
+
+  .model-modal__content {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    max-width: 100%;
+    margin-top: min(37vh, 300px);
+    padding: 0.8rem 0.8rem 1rem;
+    background: transparent;
+  }
+
+  .model-modal__media-wrap {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: min(45vh, 320px);
+    min-height: unset;
+  }
+
+}
